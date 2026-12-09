@@ -1,0 +1,16 @@
+[component]
+name = "SigmaOS-dpkg-distaddfile"
+tier = 2
+stability = "beta"
+language = "rust"
+description = "dpkg-distaddfile-compatible debian/files dist-list entry manager"
+upstream = []
+
+[contract]
+provides = ["dpkg-distaddfile", "sigmaos-dpkg-distaddfile"]
+depends_on = []
+
+[maturity]
+status = "Implemented"
+test_evidence = "cargo test; 22/22 differential scenarios vs real dpkg-distaddfile 1.22.6"
+next_milestone = "Dpkg::Dist::Files load_dir/filter parity for other consumers"

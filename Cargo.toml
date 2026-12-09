@@ -1,0 +1,14 @@
+[package]
+name = "sigmaos-dpkg-distaddfile"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "dpkg-distaddfile-compatible debian/files entry manager"
+
+[lib]
+name = "sigmaos_dpkg_distaddfile"
+path = "src/lib.rs"
+
+[[bin]]
+name = "dpkg-distaddfile"
+path = "src/main.rs"
