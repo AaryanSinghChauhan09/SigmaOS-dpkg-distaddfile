@@ -93,3 +93,72 @@ fn arranges_acts_and_asserts_run_end_to_end() {
     assert!(events2.is_empty());
     assert_eq!(written, "foo_1.0-1_amd64.deb misc optional\n");
 }
+
+#[test]
+fn arranges_acts_and_asserts_render_empty_db() {
+    // Arrange
+    let db = df::DistFiles::new();
+    // Act
+    let rendered = db.render();
+    // Assert: an empty database renders to an empty string
+    assert!(
+        rendered.is_empty(),
+        "empty DistFiles should render to empty string"
+    );
+}
+
+#[test]
+fn arranges_acts_and_asserts_add_one_entry_and_render() {
+    // Arrange
+    let mut db = df::DistFiles::new();
+    // Act
+    db.add_file("pkg_1.0-1_amd64.deb", "utils", "optional")
+        .unwrap();
+    let rendered = db.render();
+    // Assert: rendered output contains the filename, section, and priority
+    assert!(rendered.contains("pkg_1.0-1_amd64.deb"));
+    assert!(rendered.contains("utils"));
+    assert!(rendered.contains("optional"));
+    assert!(
+        rendered.ends_with('\n'),
+        "rendered output should end with newline"
+    );
+}
+
+#[test]
+fn arranges_acts_and_asserts_add_duplicate_produces_warning() {
+    // Arrange: parse a files list with a duplicate entry
+    // Act
+    let (db, warnings) =
+        df::DistFiles::parse("foo_1.0-1_all.deb main optional\nfoo_1.0-1_all.deb extra required\n")
+            .unwrap();
+    // Assert: warning is emitted and first record is preserved
+    assert_eq!(warnings.len(), 1, "expected exactly one duplicate warning");
+    assert!(
+        warnings[0].contains("duplicate files list entry"),
+        "unexpected warning: {}",
+        warnings[0]
+    );
+    assert_eq!(
+        db.files["foo_1.0-1_all.deb"].section, "main",
+        "first entry should be kept"
+    );
+}
+
+#[test]
+fn arranges_acts_and_asserts_binary_cli_help() {
+    // Arrange
+    let bin = env!("CARGO_BIN_EXE_dpkg-distaddfile");
+    // Act
+    let out = std::process::Command::new(bin)
+        .arg("--help")
+        .output()
+        .unwrap();
+    // Assert: exits 0 and prints usage
+    assert!(out.status.success());
+    let stdout = String::from_utf8(out.stdout).unwrap();
+    assert!(
+        stdout.contains("Usage: dpkg-distaddfile"),
+        "help output: {stdout}"
+    );
+}
