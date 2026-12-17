@@ -37,3 +37,7 @@ cargo fmt --check
   Rust "(os error N)" suffix; die-semantics exit 25.
 - Differential-verified: 22/22 scenarios identical vs real
   dpkg-distaddfile 1.22.6.
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-dpkg-distaddfile-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
