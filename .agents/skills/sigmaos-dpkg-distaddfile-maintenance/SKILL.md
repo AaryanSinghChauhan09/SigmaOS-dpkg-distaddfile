@@ -1,6 +1,6 @@
 ---
 name: sigmaos-dpkg-distaddfile-maintenance
-description: Maintain SigmaOS-dpkg-distaddfile (system): dpkg-distaddfile-compatible debian/files dist-list entry manager
+description: "Maintain SigmaOS-dpkg-distaddfile (system): dpkg-distaddfile-compatible debian/files dist-list entry manager"
 ---
 
 # SigmaOS-dpkg-distaddfile Maintenance & Parity Skill
