@@ -8,16 +8,16 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-dpkg-distaddfile
 - **Description:** dpkg-distaddfile-compatible debian/files dist-list entry manager
-- **Implementation:** Rust crate — 2 source file(s), ~441 LOC
+- **Implementation:** Rust — 3 source file(s), ~605 LOC + 3 shell script(s), ~139 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** docs(wiki): Debian-track readiness pointer for agents (2026-12-20)
+- **Last commit:** docs(skill): fill maintenance status fields with verified parity state (2026-12-21)
 - **Working tree:** clean
 
 ## Connection status
 
 - **Origin:** https://github.com/AaryanSinghChauhan09/SigmaOS-dpkg-distaddfile.git
-- **Unpushed commits:** 3
+- **Unpushed commits:** 0
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
 - **Provides:** dpkg-distaddfile, sigmaos-dpkg-distaddfile
