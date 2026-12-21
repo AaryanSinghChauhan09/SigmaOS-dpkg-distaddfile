@@ -19,18 +19,18 @@ Use this skill whenever modifying `SigmaOS-dpkg-distaddfile` code, tests, manife
 | **Category** | Package Management |
 | **Language** | rust |
 | **License** | GPL-3.0-or-later |
-| **Tier** | Not recorded |
+| **Tier** | Tier 2 |
 | **Provides** | "dpkg-distaddfile", "sigmaos-dpkg-distaddfile" |
 | **Depends on** | None declared |
 
 ## 2. Current Status
 
-- **Working State:** Not recorded
-- **Maturity:** Not recorded
-- **Test Evidence:** Not recorded
-- **Next Milestone:** Not recorded
-- **CI Workflows:** Not recorded
-- **Git State:** Not recorded
+- **Working State:** Faithful port of dpkg-distaddfile 1.22.x
+- **Maturity:** Production-ready for supported option surface
+- **Test Evidence:** 8 cargo tests + 22/22 differential scenarios identical vs real dpkg-distaddfile
+- **Next Milestone:** Track upstream dpkg changes; extend coverage if new options land
+- **CI Workflows:** .github/workflows/ci.yml
+- **Git State:** `main` @ 75ac409 clean, pushed
 
 ## 3. Rules & Guidelines
 
