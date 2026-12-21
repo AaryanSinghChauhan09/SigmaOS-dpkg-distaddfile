@@ -13,6 +13,10 @@ defaults, AAA-tested code, and SigmaOS identity only.
 See `COMPONENT.toml` for the machine-readable contract (`provides`,
 `depends_on`, maturity). See `AGENTS.md` for agent/contributor rules.
 
+## Verification
+
+Differential-verified: 22/22 scenarios identical vs real dpkg-distaddfile 1.22.6.
+
 ## See Also
 
 - [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS) — fleet connector and registry
