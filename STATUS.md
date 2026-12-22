@@ -15,7 +15,7 @@
 
 ## Contract
 
-- Provides:  dpkg-distaddfile  sigmaos-dpkg-distaddfile
+- Provides:  `dpkg-distaddfile`, `sigmaos-dpkg-distaddfile`
 - Depends on:  
 - Interconnect hook: `tools-sigmaos.sh`
 
