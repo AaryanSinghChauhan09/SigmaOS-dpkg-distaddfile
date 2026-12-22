@@ -3,7 +3,7 @@ name = "sigmaos-dpkg-distaddfile"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "dpkg-distaddfile-compatible debian/files entry manager"
+description = "dpkg-distaddfile-compatible debian/files dist-list entry manager"
 
 [lib]
 name = "sigmaos_dpkg_distaddfile"
