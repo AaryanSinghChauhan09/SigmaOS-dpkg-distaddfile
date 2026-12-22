@@ -6,7 +6,7 @@ dpkg-distaddfile-compatible debian/files dist-list entry manager
 
 SigmaOS-dpkg-distaddfile is a SigmaOS component. **Language:** rust · **Tier:** 2 · **Stability:** beta
 
-**Provides:** `dpkg-distaddfile` `sigmaos-dpkg-distaddfile`
+**Provides:** `dpkg-distaddfile`, `sigmaos-dpkg-distaddfile`
 
 **Depends on:** (none)
 
